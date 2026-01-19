@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drive Manager Pro - MUI Style</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+    <style>
+        :root {
+            --primary-color: #1976d2;
+            --bg-color: #f5f5f5;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        /* Header / AppBar */
+        header {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            box-shadow: 0px 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+        }
+        /* Container Principal */
+        main {
+            width: 90%;
+            max-width: 1000px;
+            margin-top: 2rem;
+        }
+        /* Cards Estilo MUI */
+        .mui-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0px 3px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        /* Responsividade da Tabela */
+        .table-container {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        th { background-color: #fafafa; font-weight: 500; }
+
+        /* Botões Estilo MUI */
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-primary { background-color: var(--primary-color); color: white; }
+        .btn-primary:hover { background-color: #1565c0; }
+        .btn-outline { border: 1px solid var(--primary-color); color: var(--primary-color); background: none; }
+
+        /* Modal Simples */
+        #share-modal {
+            display: none;
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div style="display:flex; align-items:center; gap:10px;">
+            <i class="material-icons">cloud_queue</i>
+            <span style="font-size: 1.2rem; font-weight: 500;">DriveManager</span>
+        </div>
+        <div id="auth-actions">
+            <button id="login_btn" class="btn" style="background:white; color:var(--primary-color)" onclick="handleAuthClick()">Login</button>
+            <button id="logout_btn" class="btn" style="display:none; color:white; border:1px solid white" onclick="handleSignoutClick()">Sair</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="mui-card" id="upload-card" style="display: none;">
+            <div class="section-title">
+                <i class="material-icons">upload_file</i>
+                <h3>Novo Upload</h3>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                <input type="file" id="file_picker" style="flex-grow: 1;">
+                <button class="btn btn-primary" onclick="uploadFile()">
+                    <i class="material-icons">cloud_upload</i> Upload
+                </button>
+            </div>
+        </div>
+
+        <div class="mui-card" id="list-card" style="display: none;">
+            <div class="section-title">
+                <i class="material-icons">folder_shared</i>
+                <h3>Gerenciar Conteúdo e Acessos</h3>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Tipo</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="files_tbody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div id="share-modal">
+        <h3>Compartilhar Arquivo</h3>
+        <input type="email" id="share_email" placeholder="E-mail do usuário" style="width: 100%; padding: 10px; margin-bottom: 1rem;">
+        <div style="display:flex; justify-content: flex-end; gap: 10px;">
+            <button class="btn btn-outline" onclick="closeModal()">Cancelar</button>
+            <button class="btn btn-primary" onclick="confirmShare()">Conceder Acesso</button>
+        </div>
+    </div>
+
+    <script async defer src="https://apis.google.com/js/api.js" onload="gapiLoaded()"></script>
+    <script async defer src="https://accounts.google.com/gsi/client" onload="gsiLoaded()"></script>
+    <script src="app.js"></script>
+</body>
+</html>
